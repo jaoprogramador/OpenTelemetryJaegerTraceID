@@ -1,0 +1,19 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: recepcion-api
+  sleuth:
+    otel:
+      config:
+        trace-id-ratio-based: 1.0
+      propagation:
+        type: "tracecontext,baggage"
+      exporter:
+        otlp:
+          endpoint: "http://localhost:4317"
+    
+    baggage:
+      remote-fields: ["user.name", "request.type"]
+      correlation-fields: ["user.name", "request.type"]

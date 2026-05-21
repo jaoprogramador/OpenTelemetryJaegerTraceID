@@ -1,0 +1,19 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: servicio-api
+  sleuth:
+    otel:
+      config:
+        trace-id-ratio-based: 1.0
+      propagation:
+        type: "tracecontext,baggage"
+      exporter:
+        otlp:
+          endpoint: "http://localhost:4317"
+    
+    baggage:
+      remote-fields: ["user.name", "request.type"]
+      correlation-fields: ["user.name", "request.type"]
