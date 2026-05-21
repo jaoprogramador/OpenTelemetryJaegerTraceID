@@ -4,16 +4,24 @@ server:
 spring:
   application:
     name: servicio-api
-  sleuth:
-    otel:
-      config:
-        trace-id-ratio-based: 1.0
-      propagation:
-        type: "tracecontext,baggage"
-      exporter:
-        otlp:
-          endpoint: "http://localhost:4317"
-    
-    baggage:
-      remote-fields: ["user.name", "request.type"]
-      correlation-fields: ["user.name", "request.type"]
+
+  logging:
+    file:
+      name: ./logs/servicio-api.log
+    pattern:
+      level: "%5p [${spring.application.name:},%X{traceId:-},%X{spanId:-},user:%X{user.name:-},type:%X{request.type:-}]"
+      file: "%d{yyyy-MM-dd HH:mm:ss.SSS} %5p [${spring.application.name:},%X{traceId:-},%X{spanId:-}] %m%n"
+
+sleuth:
+  otel:
+    config:
+      trace-id-ratio-based: 1.0
+    propagation:
+      type: "tracecontext,baggage"
+    exporter: 
+      otlp:
+        endpoint: "http://localhost:4317"
+
+baggage:
+  remote-fields: ["user.name", "request.type"]
+  correlation-fields: ["user.name", "request.type"]

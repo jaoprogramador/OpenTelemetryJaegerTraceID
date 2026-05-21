@@ -4,6 +4,13 @@ server:
 spring:
   application:
     name: recepcion-api
+
+  logging:
+    file:
+      name: ./logs/servicio-api.log
+    pattern:
+      level: "%5p [${spring.application.name:},%X{traceId:-},%X{spanId:-},user:%X{user.name:-},type:%X{request.type:-}]"
+      file: "%d{yyyy-MM-dd HH:mm:ss.SSS} %5p [${spring.application.name:},%X{traceId:-},%X{spanId:-}] %m%n"
   sleuth:
     otel:
       config:

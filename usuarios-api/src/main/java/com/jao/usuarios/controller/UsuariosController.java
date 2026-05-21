@@ -33,6 +33,7 @@ public class UsuariosController {
     
     public String getUsuarioPeticion(@PathVariable String nombre, 
             @RequestParam(defaultValue = "standard") String tipoPeticion) {
+    	logger.info("UsuariosController::INI");
     	Baggage baggage = Baggage.builder()
                 .put("user.name", nombre)
                 .put("request.type", tipoPeticion)

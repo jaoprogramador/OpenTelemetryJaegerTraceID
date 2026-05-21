@@ -17,6 +17,7 @@ Este proyecto es una implementación de referencia para demostrar la \*\*trazabi
 
 
 El sistema permite rastrear una petición desde el origen hasta el servicio final, manteniendo el mismo `TraceID` y compartiendo metadatos del usuario a través de la red.
+Este sistema emula la peticion de un cliente al identificarse en una recepcion de un hotel por medio de un tipo de petición que obtiene como respuesta un servicio de cena, almuerzo o desayuno.
 
 
 
